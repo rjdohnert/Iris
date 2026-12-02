@@ -2,6 +2,8 @@
 
 # Iris
 
+Interactive Revision and Input System
+
 Iris is a fast, keyboard-friendly console text editor for Windows and Linux.
 It combines classic DEC/VMS editing conventions with modern terminal features:
 
