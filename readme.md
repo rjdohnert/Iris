@@ -1,3 +1,5 @@
+<img width="698" height="372" alt="940978722_17998593288105969_170022418473146039_n" src="https://github.com/user-attachments/assets/6401e294-df27-4adc-bc49-cada5228544d" />
+
 # Iris
 
 Iris is a fast, keyboard-friendly console text editor for Windows and Linux.
