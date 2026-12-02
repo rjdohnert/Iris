@@ -2,7 +2,7 @@
 
 # Iris
 
-IRIS (Integrated Runtime Editing System) is a lightweight terminal-based text editor focused on fast, efficient text manipulation and streamlined command-line workflows
+IRIS (Integrated Runtime Input System) is a lightweight terminal-based text editor focused on fast, efficient text manipulation and streamlined command-line workflows
 
 - LK201-style **GOLD** key commands
 - DCL-style commands and abbreviations
