@@ -1,0 +1,26 @@
+# Binaries and build artifacts
+bin/
+build/
+*.exe
+*.o
+*.obj
+*.ilk
+*.pdb
+*.tmp
+*.bak
+*.undo
+
+# Release archives
+*.zip
+*.rpm
+*.tar.gz
+
+# IDE and OS
+.vs/
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db

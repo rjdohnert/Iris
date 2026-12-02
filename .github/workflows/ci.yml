@@ -1,0 +1,66 @@
+name: Iris CI
+
+on:
+  push:
+    branches: [ master, main ]
+  pull_request:
+    branches: [ master, main ]
+
+jobs:
+  build-linux:
+    name: Linux Build & Test (GCC & Clang)
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        compiler: [gcc, clang]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cmake make
+
+      - name: Build with Make (${{ matrix.compiler }})
+        run: |
+          if [ "${{ matrix.compiler }}" = "gcc" ]; then
+            make clean && make CC=gcc CXX=g++
+          else
+            make clean && make CC=clang CXX=clang++
+          fi
+
+      - name: Run Test Suite (Make)
+        run: |
+          if [ "${{ matrix.compiler }}" = "gcc" ]; then
+            make test CC=gcc CXX=g++
+          else
+            make test CC=clang CXX=clang++
+          fi
+
+      - name: Build and Test with CMake
+        run: |
+          cmake -B build -DCMAKE_BUILD_TYPE=Release
+          cmake --build build
+          ctest --test-dir build --output-on-failure
+
+  build-windows:
+    name: Windows Build & Test (Clang / MSVC)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Clang
+        uses: egor-tensin/setup-clang@v1
+
+      - name: Build with CMake
+        run: |
+          cmake -B build -DCMAKE_BUILD_TYPE=Release
+          cmake --build build --config Release
+
+      - name: Run CTest
+        run: |
+          ctest --test-dir build -C Release --output-on-failure
+
+      - name: Build using build.ps1
+        run: |
+          powershell -ExecutionPolicy Bypass -File .\src\build.ps1
